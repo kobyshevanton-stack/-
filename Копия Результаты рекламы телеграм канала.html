@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Author" content="OILA">
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1"><br></p>
+<p class="p2">&lt;!doctype html&gt;</p>
+<p class="p2">&lt;html lang="ru"&gt;</p>
+<p class="p2">&lt;head&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;title&gt;Каталог авто — Demo WebApp&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;!-- React (UMD) --&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>:root { --primary:#1976D2; --accent:#0D47A1; --muted:#f5f7fb; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>body { font-family: Inter, Roboto, Arial, sans-serif; margin:0; background:var(--muted); color:#111; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.app { max-width:980px; margin:18px auto; padding:16px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.logo { width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,var(--primary),var(--accent)); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>h1 { margin:0; font-size:20px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>nav { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>button.tab { padding:8px 12px; border-radius:8px; border:1px solid #dfe7f5; background:white; cursor:pointer; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.active { background:var(--primary); color:white; border-color:var(--primary); }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.card { background:white; padding:12px; border-radius:10px; box-shadow:0 6px 18px rgba(11,22,40,0.06); }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.car-img { width:100%; height:160px; object-fit:cover; border-radius:8px; background:#eee; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.muted { color:#556; font-size:13px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.cta { display:inline-block; margin-top:8px; padding:10px 12px; border-radius:8px; background:var(--accent); color:white; text-decoration:none; cursor:pointer; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.form-row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>input, select, textarea { padding:10px; border-radius:8px; border:1px solid #dde7fb; width:100%; box-sizing:border-box; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>footer { margin-top:18px; color:#445; font-size:13px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.calc-box { display:flex; flex-direction:column; gap:8px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.result { background:#eaf2ff; padding:8px; border-radius:8px; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>a.link { color:var(--accent); text-decoration:none; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p2">&lt;/head&gt;</p>
+<p class="p2">&lt;body&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;script type="text/javascript"&gt;</p>
+<p class="p2">/* === Настройка ===</p>
+<p class="p2"><span class="Apple-converted-space">   </span>Замените значение adminUsername на ваш Telegram username (без @).</p>
+<p class="p2">*/</p>
+<p class="p2">const adminUsername = "yourusername";</p>
+<p class="p1"><br></p>
+<p class="p2">/* === Демонстрационные данные авто (замените своими) === */</p>
+<p class="p2">const SAMPLE_CARS = [</p>
+<p class="p2"><span class="Apple-converted-space">  </span>{id:1, title:"Chery Tiggo 7 Pro Max — Prestige", year:2024, color:"Белый", mileage:"12 000 км", down:80000, payment:3570, term:"3 года", img:"https://i.imgur.com/9Qz8Y6K.jpg"},</p>
+<p class="p2"><span class="Apple-converted-space">  </span>{id:2, title:"Kia K5 — Luxe", year:2023, color:"Чёрный", mileage:"25 000 км", down:100000, payment:3500, term:"3 года", img:"https://i.imgur.com/0YpGJ2G.jpg"},</p>
+<p class="p2"><span class="Apple-converted-space">  </span>{id:3, title:"Hyundai Sonata — Classic", year:2023, color:"Серебристый", mileage:"20 000 км", down:80000, payment:3500, term:"3 года", img:"https://i.imgur.com/3QfB3mH.jpg"}</p>
+<p class="p2">];</p>
+<p class="p1"><br></p>
+<p class="p2">/* React-приложение */</p>
+<p class="p2">const e = React.createElement;</p>
+<p class="p1"><br></p>
+<p class="p2">function App(){</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const [tab, setTab] = React.useState("catalog");</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const [cars, setCars] = React.useState(SAMPLE_CARS);</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const [selected, setSelected] = React.useState(null);</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const [calc, setCalc] = React.useState({priceDown:80000, termMonths:36});</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const [form, setForm] = React.useState({name:"",phone:"",car:""});</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>React.useEffect(()=&gt;{</p>
+<p class="p2"><span class="Apple-converted-space">    </span>if(selected) setForm(f=&gt;({...f, car:selected.title}));</p>
+<p class="p2"><span class="Apple-converted-space">  </span>},[selected]);</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>function openTelegramPrefilled(msg){</p>
+<p class="p2"><span class="Apple-converted-space">    </span>// откроет чат с тобой и подставит текст</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const text = encodeURIComponent(msg);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const url = `https://t.me/${adminUsername}?text=${text}`;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>window.open(url, "_blank");</p>
+<p class="p2"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>function handleApply(car){</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const message = `Заявка: ${car.title} | Взнос ${car.down}₽ | Платёж ${car.payment}₽/сутки | Телефон:`;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>openTelegramPrefilled(message);</p>
+<p class="p2"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>function handleSendForm(e){</p>
+<p class="p2"><span class="Apple-converted-space">    </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">    </span>if(!form.name || !form.phone) {</p>
+<p class="p2"><span class="Apple-converted-space">      </span>alert("Пожалуйста, укажите имя и телефон.");</p>
+<p class="p2"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const msg = `Заявка от ${form.name} | Тел: ${form.phone} | Модель: ${form.car || "не указана"}`;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>openTelegramPrefilled(msg);</p>
+<p class="p2"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>function calcPayment(){</p>
+<p class="p2"><span class="Apple-converted-space">    </span>// Демонстрационный расчёт: просто показывает пример</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const monthly = Math.round((calc.priceDown/36) + (calc.priceDown*0.01));</p>
+<p class="p2"><span class="Apple-converted-space">    </span>return monthly.toLocaleString('ru-RU');</p>
+<p class="p2"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">  </span>return e('div',{className:'app'}, [</p>
+<p class="p2"><span class="Apple-converted-space">    </span>e('header',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'logo'},"AV"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{}, e('div',{}, e('h1',{}, "Каталог авто — Demo"))),</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p2"><span class="Apple-converted-space">    </span>e('nav',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='catalog'?'active':''}`, onClick:()=&gt;setTab('catalog')}, "🚗 Каталог"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='conditions'?'active':''}`, onClick:()=&gt;setTab('conditions')}, "📄 Условия"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='calc'?'active':''}`, onClick:()=&gt;setTab('calc')}, "💰 Рассчитать"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='form'?'active':''}`, onClick:()=&gt;setTab('form')}, "📝 Заявка"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='contacts'?'active':''}`, onClick:()=&gt;setTab('contacts')}, "📞 Контакты"),</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>tab==='catalog' &amp;&amp; e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('h2',{}, "Доступные автомобили"),</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'grid'}, cars.map(car =&gt; e('div',{key:car.id,className:'card'}, [</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('img',{className:'car-img', src:car.img, alt:car.title}),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('h3',{}, car.title),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{}, e('span',{className:'muted'}, `${car.year} • ${car.color} • ${car.mileage}`)),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, `Взнос: ${car.down.toLocaleString('ru-RU')} ₽ • Платёж: ${car.payment.toLocaleString('ru-RU')} ₽/сутки • Срок: ${car.term}`),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('a',{href:'#', className:'cta', onClick:(ev)=&gt;{ev.preventDefault(); setSelected(car); setTab('form');}}, "📲 Хочу авто"),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('a',{href:'#', style:{marginLeft:8}, onClick:(ev)=&gt;{ev.preventDefault(); handleApply(car);}}, "✉️ Написать")</p>
+<p class="p2"><span class="Apple-converted-space">        </span>])</p>
+<p class="p2"><span class="Apple-converted-space">      </span>])))</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>tab==='conditions' &amp;&amp; e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'card'}, [</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('h2',{}, "Условия выкупа"),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "• Аренда с правом выкупа — без банков и поручителей."),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "• Первоначальный взнос: от 80 000 ₽."),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "• Платеж: от 3 000 ₽/сутки."),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "• Срок: до 3 лет. После погашения — автомобиль ваш."),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "Для точного расчёта оставьте заявку в разделе «Заявка».")</p>
+<p class="p2"><span class="Apple-converted-space">      </span>])</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>tab==='calc' &amp;&amp; e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'card calc-box'}, [</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('h2',{}, "Рассчитать примерный платёж"),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('label',{}, "Первоначальный взнос (₽)"),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('input',{type:'number', value:calc.priceDown, onChange:(e)=&gt;setCalc({...calc, priceDown:Number(e.target.value)})})</p>
+<p class="p2"><span class="Apple-converted-space">        </span>]),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('label',{}, "Срок (месяцев)"),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('select', {value:calc.termMonths, onChange:(e)=&gt;setCalc({...calc, termMonths:Number(e.target.value)})}, [</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('option',{value:12},"12"),</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('option',{value:24},"24"),</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('option',{value:36},"36"),</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('option',{value:48},"48")</p>
+<p class="p2"><span class="Apple-converted-space">          </span>])</p>
+<p class="p2"><span class="Apple-converted-space">        </span>]),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{className:'result'}, [</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{}, `Примерный (демо) платёж в месяц: ${calcPayment()} ₽`),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{}, "Примечание: это — демонстрационный расчёт. Для точного плана напишите нам.")</p>
+<p class="p2"><span class="Apple-converted-space">        </span>]),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('div',{}, e('a',{className:'cta', href:'#', onClick:(ev)=&gt;{ev.preventDefault(); const msg=`Прошу рассчитать платёж. Взнос: ${calc.priceDown}₽, срок: ${calc.termMonths} мес.`; openTelegramPrefilled(msg);}}, "✉️ Отправить запрос в Telegram"))</p>
+<p class="p2"><span class="Apple-converted-space">      </span>])</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>tab==='form' &amp;&amp; e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'card'}, [</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('h2',{}, "Оставить заявку"),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('form',{onSubmit:handleSendForm}, [</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{}, [e('label',{}, "Имя"), e('input',{type:'text', value:form.name, onChange:(e)=&gt;setForm({...form,name:e.target.value})})]),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{}, [e('label',{}, "Телефон"), e('input',{type:'text', value:form.phone, onChange:(e)=&gt;setForm({...form,phone:e.target.value})})]),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{}, [e('label',{}, "Модель"), e('input',{type:'text', value:form.car, onChange:(e)=&gt;setForm({...form,car:e.target.value})})]),</p>
+<p class="p2"><span class="Apple-converted-space">          </span>e('div',{className:'form-row'}, [</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('button',{className:'cta', type:'submit'}, "📩 Отправить заявку"),</p>
+<p class="p2"><span class="Apple-converted-space">            </span>e('button',{type:'button', onClick:()=&gt;{ if(selected) setForm({...form, car:selected.title}); else setForm({...form, car:""}); }}, "↺ Подставить выбранную")</p>
+<p class="p2"><span class="Apple-converted-space">          </span>])</p>
+<p class="p2"><span class="Apple-converted-space">        </span>])</p>
+<p class="p2"><span class="Apple-converted-space">      </span>])</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>tab==='contacts' &amp;&amp; e('div',{}, [</p>
+<p class="p2"><span class="Apple-converted-space">      </span>e('div',{className:'card'}, [</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('h2',{}, "Контакты"),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, "📞 Телефон: +7 991 019-54-76"),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>e('p',{}, e('a',{href:`https://t.me/${adminUsername}`, target:'_blank', className:'link'}, `✉️ Написать в Telegram: @${adminUsername}`))</p>
+<p class="p2"><span class="Apple-converted-space">      </span>])</p>
+<p class="p2"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>e('footer',{}, "Demo WebApp — адаптируй под себя. Для подключения как Web App в Telegram нужно разместить это приложение на HTTPS и указать URL в настройках бота (BotFather).")</p>
+<p class="p2"><span class="Apple-converted-space">  </span>]);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* helper (вне React, т.к. используется в некоторых местах) */</p>
+<p class="p2">function openTelegramPrefilled(msg){</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const text = encodeURIComponent(msg);</p>
+<p class="p2"><span class="Apple-converted-space">  </span>const url = `https://t.me/${adminUsername}?text=${text}`;</p>
+<p class="p2"><span class="Apple-converted-space">  </span>window.open(url, "_blank");</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));</p>
+<p class="p2">&lt;/script&gt;</p>
+<p class="p2">&lt;/body&gt;</p>
+<p class="p2">&lt;/html&gt;</p>
+</body>
+</html>
